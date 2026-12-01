@@ -1,11 +1,734 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alexandru Sărăteanu | Portfolio</title>
-</head>
-<body>
-  <h1>Hello, world</h1>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Alexandru Sărăteanu — Junior Java Backend Developer</title>
+        <meta
+            name="description"
+            content="CV and portfolio of Alexandru Sărăteanu, junior Java backend developer: Java, Spring Boot, PostgreSQL, Docker and React projects."
+        />
+        <meta name="theme-color" content="#1c1c1c" />
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:title"
+            content="Alexandru Sărăteanu — Junior Java Backend Developer"
+        />
+        <meta
+            property="og:description"
+            content="CV and portfolio: Java, Spring Boot, PostgreSQL, Docker and React projects."
+        />
+        <meta property="og:url" content="https://m-ello.github.io/" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23e6e6e6'%3EAS%3C/text%3E%3C/svg%3E"
+        />
+        <style>
+            :root {
+                --paper: #e8ebf1;
+                --ink: #1b232e;
+                --ink-soft: #4a535e;
+                --line: #b0bbc9;
+                --accent: #2e3f6e;
+                --accent-soft: #dde2e6;
+            }
+            :root[data-theme="dark"] {
+                --paper: #1c1c1c;
+                --ink: #e6e6e6;
+                --ink-soft: #bec1c8;
+                --line: #3a3a3a;
+                --accent: #c4c4c4;
+                --accent-soft: #262626;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                background:
+                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"),
+                    var(--paper);
+                color: var(--ink);
+                font-family: Georgia, "Times New Roman", serif;
+                line-height: 1.5;
+                transition:
+                    background 0.2s ease,
+                    color 0.2s ease;
+            }
+            a:focus-visible,
+            button:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 3px;
+            }
+
+            /* navigation bar */
+            .topbar {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+            }
+            .topbar-inner {
+                max-width: 760px;
+                margin: 0 auto;
+                padding: 10px 32px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+                font-family: Consolas, Menlo, monospace;
+                font-size: 0.76rem;
+            }
+            .topbar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px 18px;
+            }
+            .topbar a {
+                color: var(--ink-soft);
+                text-decoration: none;
+            }
+            .topbar nav a {
+                border-bottom: 1px solid transparent;
+            }
+            .topbar nav a:hover {
+                color: var(--accent);
+            }
+            .topbar nav a.active {
+                color: var(--ink);
+                border-bottom-color: var(--accent);
+            }
+            .actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .btn {
+                font-family: inherit;
+                font-size: 0.74rem;
+                padding: 6px 12px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: var(--accent-soft);
+                color: var(--ink);
+                cursor: pointer;
+                text-decoration: none;
+                transition:
+                    border-color 0.2s,
+                    color 0.2s;
+            }
+            .btn:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+            .btn.primary {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: var(--paper);
+            }
+            .btn.primary:hover {
+                color: var(--paper);
+                opacity: 0.9;
+            }
+
+            .sheet {
+                max-width: 760px;
+                margin: 40px auto;
+                padding: 0 32px 64px;
+            }
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                border-bottom: 2px solid var(--ink);
+                padding-bottom: 18px;
+                margin-bottom: 30px;
+                gap: 24px;
+            }
+            h1 {
+                font-size: 2.5rem;
+                font-weight: 600;
+                margin: 0;
+                letter-spacing: 0.01em;
+            }
+            .contact {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                margin-top: 16px;
+                font-family: Consolas, Menlo, monospace;
+                font-size: 0.8rem;
+            }
+            section {
+                margin-bottom: 34px;
+                scroll-margin-top: 70px;
+            }
+            h2 {
+                font-family: Consolas, Menlo, monospace;
+                font-size: 0.78rem;
+                font-weight: 500;
+                color: var(--ink-soft);
+                letter-spacing: 0.04em;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin: 0 0 16px;
+            }
+            h2::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--line);
+            }
+            h2 .idx {
+                color: var(--accent);
+            }
+            .about p {
+                max-width: 60ch;
+                font-size: 1.02rem;
+                margin: 0 0 16px;
+            }
+            .skills-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .skill-chip {
+                font-family: Consolas, Menlo, monospace;
+                font-size: 0.78rem;
+                padding: 6px 12px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: var(--accent-soft);
+            }
+            .skill-category {
+                margin-bottom: 18px;
+            }
+            .skill-category:last-child {
+                margin-bottom: 0;
+            }
+            .skill-category h3 {
+                font-family: Consolas, Menlo, monospace;
+                font-size: 0.75rem;
+                font-weight: 500;
+                color: var(--accent);
+                margin: 0 0 9px;
+            }
+            .edu {
+                display: grid;
+                grid-template-columns: 150px 1fr;
+                gap: 20px;
+                padding: 14px 0;
+                border-bottom: 1px solid var(--line);
+            }
+            .edu:last-child {
+                border-bottom: none;
+            }
+            .edu-level {
+                font-family: Consolas, Menlo, monospace;
+                font-size: 0.72rem;
+                color: var(--accent);
+            }
+            .edu-name {
+                font-weight: 600;
+                font-size: 1.05rem;
+            }
+            .project {
+                display: grid;
+                grid-template-columns: 150px 1fr;
+                gap: 20px;
+                padding: 18px 0;
+                border-bottom: 1px solid var(--line);
+            }
+            .project:last-child {
+                border-bottom: none;
+            }
+            .project-name {
+                font-weight: 600;
+                font-size: 1.05rem;
+                margin-bottom: 4px;
+            }
+            .project-stack {
+                font-family: Consolas, Menlo, monospace;
+                font-size: 0.72rem;
+                color: var(--accent);
+            }
+            .project-desc p {
+                margin: 0 0 8px;
+                font-size: 0.96rem;
+            }
+            .project-links {
+                margin-top: 10px;
+                font-family: Consolas, Menlo, monospace;
+            }
+            @media (max-width: 600px) {
+                header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                .project,
+                .edu {
+                    grid-template-columns: 1fr;
+                    gap: 6px;
+                }
+                .topbar-inner,
+                .sheet {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                }
+            }
+            @media print {
+                :root,
+                :root[data-theme="dark"] {
+                    --paper: #fff;
+                    --ink: #000;
+                    --ink-soft: #444;
+                    --line: #999;
+                    --accent: #2e3f6e;
+                    --accent-soft: #f0f0f0;
+                }
+                .topbar {
+                    display: none;
+                }
+                body {
+                    background: #fff;
+                }
+                .sheet {
+                    margin: 0;
+                }
+                .project,
+                .edu {
+                    break-inside: avoid;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <nav aria-label="Main">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#education">Education</a>
+                    <a href="#certificates">Certificates</a>
+                    <a href="#languages">Languages</a>
+                    <a href="#projects">Projects</a>
+                </nav>
+                <div class="actions">
+                    <button
+                        type="button"
+                        class="btn"
+                        id="themeToggle"
+                        aria-label="Toggle color theme"
+                    >
+                        Theme
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sheet">
+            <header>
+                <div>
+                    <h1>Alexandru Sărăteanu</h1>
+                    <div class="contact">
+                        <a
+                            class="btn primary"
+                            href="mailto:alexandru.sarateanu@proton.me"
+                            >alexandru.sarateanu@proton.me</a
+                        >
+                        <a
+                            class="btn"
+                            href="https://github.com/m-ello"
+                            target="_blank"
+                            rel="noopener"
+                            >github.com/m-ello</a
+                        >
+                    </div>
+                </div>
+            </header>
+
+            <section class="about" id="about">
+                <h2><span class="idx">01</span> About</h2>
+                <p>
+                    Engineer in Computer Science, now in my 1st year of a
+                    Master’s degree in Cybersecurity, seeking to apply and
+                    improve my software development skills in a professional
+                    environment. Comfortable across multiple languages and
+                    paradigms, with hands-on experience in both solo and team
+                    projects.
+                </p>
+            </section>
+
+            <section class="skills" id="skills">
+                <h2><span class="idx">02</span> Skills</h2>
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skills-grid">
+                        <span class="skill-chip">Python</span
+                        ><span class="skill-chip">Java</span
+                        ><span class="skill-chip">C/C++</span
+                        ><span class="skill-chip">C#</span
+                        ><span class="skill-chip">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Frameworks &amp; Technologies</h3>
+                    <div class="skills-grid">
+                        <span class="skill-chip">Spring Boot</span
+                        ><span class="skill-chip">React</span
+                        ><span class="skill-chip">Flask</span
+                        ><span class="skill-chip">PostgreSQL</span
+                        ><span class="skill-chip">Docker</span
+                        ><span class="skill-chip">Git</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Computer Science</h3>
+                    <div class="skills-grid">
+                        <span class="skill-chip">OOP</span
+                        ><span class="skill-chip"
+                            >Data Structures &amp; Algorithms</span
+                        ><span class="skill-chip">Software Architecture</span
+                        ><span class="skill-chip">Database Design</span
+                        ><span class="skill-chip"
+                            >Multi-Objective Optimization</span
+                        >
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Systems &amp; Networking</h3>
+                    <div class="skills-grid">
+                        <span class="skill-chip">Linux</span
+                        ><span class="skill-chip">Computer Networking</span
+                        ><span class="skill-chip">Network Analysis</span
+                        ><span class="skill-chip">Wireshark</span
+                        ><span class="skill-chip">Socket Programming</span
+                        ><span class="skill-chip">Routing Protocols</span
+                        ><span class="skill-chip">Computer Vision</span
+                        ><span class="skill-chip">Edge Computing</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education">
+                <h2><span class="idx">03</span> Education</h2>
+                <div class="edu">
+                    <div class="edu-level">Master’s · 1st year</div>
+                    <div><div class="edu-name">Cybersecurity</div></div>
+                </div>
+                <div class="edu">
+                    <div class="edu-level">Engineer’s degree</div>
+                    <div>
+                        <div class="edu-name">
+                            Automation and Computer Science
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="certificates" id="certificates">
+                <h2><span class="idx">04</span> Certificates</h2>
+                <div class="skills-grid">
+                    <span class="skill-chip">Java Programming — Oracle</span
+                    ><span class="skill-chip">Software Testing — Centric</span
+                    ><span class="skill-chip"
+                        >Linux Fundamentals — Red Hat</span
+                    >
+                </div>
+            </section>
+
+            <section id="languages">
+                <h2><span class="idx">05</span> Languages</h2>
+                <div class="skills-grid">
+                    <span class="skill-chip">Romanian</span
+                    ><span class="skill-chip">Russian</span
+                    ><span class="skill-chip">English</span>
+                </div>
+            </section>
+
+            <section class="projects" id="projects">
+                <h2><span class="idx">06</span> Projects</h2>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">Table Booking</div>
+                        <div class="project-stack">
+                            Java 21 · Spring Boot · PostgreSQL ·
+                            React/TypeScript · Docker
+                        </div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Full-stack restaurant reservation system with JWT
+                            authentication and role-based access. Prevents
+                            double bookings under concurrent load with per-table
+                            row locking plus a PostgreSQL exclusion constraint,
+                            verified by a 20-thread concurrency test.
+                            Testcontainers integration tests, Flyway migrations,
+                            OpenAPI docs, and a GitHub Actions CI pipeline.
+                        </p>
+                        <div class="project-links">
+                            <a
+                                class="btn"
+                                href="https://github.com/m-ello/booking-system-j"
+                                target="_blank"
+                                rel="noopener"
+                                >Code</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">Smart Home System</div>
+                        <div class="project-stack">Python · Raspberry Pi</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Bachelor’s diploma project, “Smart Home System with
+                            Voice Recognition Activated by Human Detection”: an
+                            edge-based system (“Brain/Eyes-and-Ears”
+                            architecture) using a Raspberry Pi 4 edge node
+                            paired with a laptop server, combining YOLOv8n
+                            object detection, MOG2 motion detection, and Vosk
+                            voice recognition over Flask-SocketIO.
+                        </p>
+                        <div class="project-links">
+                            <a
+                                class="btn"
+                                href="https://github.com/m-ello/my-smart-home"
+                                target="_blank"
+                                rel="noopener"
+                                >Code</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">Telegram Bot</div>
+                        <div class="project-stack">Python</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Entertainment Telegram bot, featuring cooldown-gated
+                            commands, a leaderboard, and Telegram Stars payment
+                            integration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">ViLib</div>
+                        <div class="project-stack">C# · .NET Framework</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Team of 4 designing a platform to help libraries
+                            efficiently manage their data on books, clients, and
+                            borrowing processes.
+                        </p>
+                        <div class="project-links">
+                            <a
+                                class="btn"
+                                href="https://github.com/m-ello/ViLib"
+                                target="_blank"
+                                rel="noopener"
+                                >Code</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">RIPv2 Implementation</div>
+                        <div class="project-stack">Python · Linux</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            In pair with my teammate, implemented the Routing
+                            Information Protocol in Python, which, when run on
+                            machines of a network, displays a table with
+                            available routes and length for each.
+                        </p>
+                        <div class="project-links">
+                            <a
+                                class="btn"
+                                href="https://github.com/m-ello/ripv2_implementation"
+                                target="_blank"
+                                rel="noopener"
+                                >Code</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">NSGA2 Implementation</div>
+                        <div class="project-stack">Python</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Worked with my teammate to implement a
+                            multi-objective genetic algorithm used to select and
+                            optimize a set of solutions.
+                        </p>
+                        <div class="project-links">
+                            <a
+                                class="btn"
+                                href="https://github.com/m-ello/NSGA-ll-High-Rise"
+                                target="_blank"
+                                rel="noopener"
+                                >Code</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">2D Tile-Based Game</div>
+                        <div class="project-stack">Java</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Worked on game loop architecture, collision
+                            detection, sprite rendering, and level design.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">Library Administration</div>
+                        <div class="project-stack">C++</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Uses a HashTable of HashTables to simulate a library
+                            database. Each book stores its own set of word
+                            definitions. The user acts as an administrator, able
+                            to add/remove books and definitions, and manage
+                            borrowings.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <div class="project-name">Cards Game Simulation</div>
+                        <div class="project-stack">C++</div>
+                    </div>
+                    <div class="project-desc">
+                        <p>
+                            Console app in which the player can perform a set of
+                            actions on a deck: split, merge, shuffle, reverse,
+                            sort etc.
+                        </p>
+                        <div class="project-links">
+                            <a
+                                class="btn"
+                                href="https://github.com/m-ello/CardGameSimulation"
+                                target="_blank"
+                                rel="noopener"
+                                >Code</a
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <script>
+            (function () {
+                var root = document.documentElement,
+                    btn = document.getElementById("themeToggle");
+                function get() {
+                    try {
+                        return localStorage.getItem("cv-theme");
+                    } catch (e) {
+                        return null;
+                    }
+                }
+                function set(v) {
+                    try {
+                        localStorage.setItem("cv-theme", v);
+                    } catch (e) {}
+                }
+                function apply(t) {
+                    if (t === "dark") {
+                        root.setAttribute("data-theme", "dark");
+                    } else {
+                        root.removeAttribute("data-theme");
+                    }
+                }
+                apply(
+                    get() ||
+                        (window.matchMedia("(prefers-color-scheme: dark)")
+                            .matches
+                            ? "dark"
+                            : "light"),
+                );
+                btn.addEventListener("click", function () {
+                    var next =
+                        root.getAttribute("data-theme") === "dark"
+                            ? "light"
+                            : "dark";
+                    apply(next);
+                    set(next);
+                });
+            })();
+        </script>
+        <script>
+            (function () {
+                var links = [].slice.call(
+                        document.querySelectorAll(".topbar nav a"),
+                    ),
+                    secs = links.map(function (a) {
+                        return document.querySelector(a.getAttribute("href"));
+                    });
+                function spy() {
+                    var cur = 0;
+                    secs.forEach(function (s, i) {
+                        if (s.getBoundingClientRect().top <= 120) cur = i;
+                    });
+                    if (
+                        window.innerHeight + window.scrollY >=
+                        document.body.scrollHeight - 2
+                    )
+                        cur = secs.length - 1;
+                    links.forEach(function (a, i) {
+                        if (i === cur) {
+                            a.classList.add("active");
+                            a.setAttribute("aria-current", "true");
+                        } else {
+                            a.classList.remove("active");
+                            a.removeAttribute("aria-current");
+                        }
+                    });
+                }
+                window.addEventListener("scroll", spy, { passive: true });
+                window.addEventListener("resize", spy);
+                spy();
+            })();
+        </script>
+    </body>
 </html>
